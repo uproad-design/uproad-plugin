@@ -61,9 +61,11 @@ When the comments come back:
 2. Applies the change requests, and updates the spec if the behaviour changed
 3. Serves the fixes locally and **stops so you can check them** — the client's link is already in their inbox, so a wrong fix would reach them at once
 4. Pushes a new version — **the share link does not change**
-5. Marks resolved only what was actually done
+5. Replies to each comment with what changed, then marks resolved only what was actually done
 
-Questions and out-of-scope requests are handed back to you instead of being silently closed. The MCP tools cannot reply to a comment, so answering happens in the app.
+You see the replies before they are posted, together with the fixes. A question is answered only when the answer is already settled; the rest, and out-of-scope requests, are handed back to you instead of being silently closed.
+
+The client is not notified, and the share page only shows comments on the current version, so they will not see the replies there. The skill ends with a short message you can send them yourself.
 
 ## Requirements
 

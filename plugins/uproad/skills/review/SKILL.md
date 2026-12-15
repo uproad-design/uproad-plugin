@@ -1,5 +1,5 @@
 ---
-description: Read the unresolved client comments on an Uproad design, apply the changes, show them to you locally before anything reaches the client, then push the new version and mark the ones you actually handled as resolved. Use when a client has left feedback or 赤入れ on a shared prototype and it needs folding back in.
+description: Read the unresolved client comments on an Uproad design, apply the changes, show them to you locally before anything reaches the client, then push the new version, reply to each comment with what changed, and mark the ones you actually handled as resolved. Use when a client has left feedback or 赤入れ on a shared prototype and it needs folding back in.
 ---
 
 # Close one review round
@@ -67,14 +67,18 @@ Show the reply drafts (see "Write the replies and the change note" below) in the
 
 Do these in this order. The replies come after the push so that a failed push never leaves a reply saying something was fixed.
 
-1. `push_design` with the **same `design_id`**, and a `note` (see below). This adds a version; the share link the client already has keeps working and now shows the new one.
+1. `push_design` with the **same `design_id`**, and a `note` (see below). This adds a version; the share link the client already has keeps working and now shows the new one. The result may carry `unresolved_comments`: the threads still open on earlier versions, where `count` is the total and the list stops at 10. Check it against the threads you read in step 1.
 2. `push_doc` for any document you changed (the spec is at `spec.md`).
-3. `reply_comment` on every thread you are answering — the ones you addressed, the ones you did not, and the questions you could answer. Use the approved drafts. No notification is sent for a reply; the client reads it the next time they open the link.
-4. `resolve_comment` — **only for comments you actually addressed.** Leave questions and out-of-scope items unresolved. Resolving something you did not do erases the client's request without them knowing.
+3. `reply_comment` on every thread you are answering — the ones you addressed, the ones you did not, and the questions you could answer. Use the approved drafts.
+4. `resolve_comment` — **only for comments you actually addressed, and only after the reply is posted.** If the reply failed, leave the thread open; a thread closed without a word does not say what changed. Leave questions and out-of-scope items unresolved. Resolving something you did not do erases the client's request without them knowing.
+
+A thread in `unresolved_comments` that you did not read in step 1 arrived while you were working. This version was not made with it in mind and the user has not approved a reply to it, so neither reply nor resolve: read it with `list_comments` and bring it up in the report.
+
+**None of this reaches the client by itself.** The share page only shows comments on the current version, so once the new version is up the client no longer sees these threads or their replies there. The client gets no notification for a reply or a resolve, and a push from here sends them no email either. The replies are the record your own side reads in the app. The client hears about the fix from the message you draft in step 5.
 
 ### Write the replies and the change note
 
-The client reads both. The note goes into the 「対応済み」 email to the people who left comments. Write them in Japanese, plainly, as the team.
+Write both in Japanese, plainly, as the team, in words the client could read as they are.
 
 **Reply** (`reply_comment`, 1–3 sentences):
 
@@ -83,16 +87,18 @@ The client reads both. The note goes into the 「対応済み」 email to the pe
 - A question you could answer → answer it directly.
 - Do not write version numbers, selectors, the word 「AI」, or internal reasons. Do not write a reply for something you only plan to do.
 
-**Note** (`note` on `push_design`): one line saying what changed, like a commit message: 「料金表を3プランから2プランに変更」. It is shown in the version list and in the email, so keep it short and leave out version numbers. Optional on the server, but always set it here.
+**Note** (`note` on `push_design`): one line saying what changed, like a commit message: 「料金表を3プランから2プランに変更」. It is shown in the version list, so keep it short and leave out version numbers. Optional on the server, but always set it here.
 
 ## 5. Report
 
 In Japanese:
 
 - **対応した** — comment → what changed, one line each. Name the element the way the client sees it (its text, e.g. 「申請を開始する」ボタン), not by its selector
-- **返信した** — which threads got a reply, one line each. Say that replies send no notification
+- **返信した** — which threads got a reply, one line each
 - **確認したい** — the questions you did not answer, quoted, so the user can answer them. Say plainly that these are still open in Uproad and need a reply from the user
 - **対応していない** — with the reason. Say it out loud rather than leaving it to be discovered
+- **作業中に届いた** — comments that arrived while you were working, quoted. Only when there are any
+- **お客さんに送る文面** — a short message the user can paste into chat or email: what changed, the answers to their questions, and what you still need from them. Say plainly that Uproad does not tell the client, so this is how they find out. Add the share link when the design is already public (`is_public` in `list_designs`); `get_share_link` returns it. On a private design **do not call `get_share_link`** — it would publish the design
 - The share link is unchanged — say so. Clients worry that a new version means a new URL
 
 If nothing needs the client's input, say the round is closed.
@@ -100,7 +106,7 @@ If nothing needs the client's input, say the round is closed.
 ## When things fail
 
 - **404 on the design** — the connection cannot reach the workspace it lives in (not a member, or the reach was narrowed on the consent screen when signing in). `list_workspaces` shows what it can see; to widen it, revoke the connection under Settings → Personal tokens and sign in again with `/mcp`.
-- **`reply_comment` fails** — the thread may belong to another design or have been deleted. Re-run `list_comments`, and tell the user which replies were not posted rather than skipping them silently.
+- **`reply_comment` fails** — the thread may belong to another design or have been deleted. Re-run `list_comments`, and tell the user which replies were not posted rather than skipping them silently. Leave those threads unresolved.
 - **A comment will not resolve** — it may already be resolved, or belong to another design. Re-run `list_comments` and check.
 - **Port already in use** — another design's server may already be serving the same `designs/` root; reuse it. Otherwise pick a free port.
 - **The prototype has moved on since the comment** — a comment pinned to an element that no longer exists is still real feedback. Search for `pin.element.text` first; if it is gone too, say which version it was left against (`version`) and ask rather than guessing.
