@@ -59,7 +59,7 @@ If that port is already serving the same `designs/` root, reuse it rather than s
 
 Give the user the direct URL (`http://localhost:4173/<slug>/`) and **stop, asking them to check the fixes.** Point out specifically what changed, so they know where to look.
 
-Show the reply drafts (see "Write the replies and the change note" below) in the same message, so the user approves the words the client will read along with the fix.
+Show the reply drafts (see "Write the replies and the change note" below) in the same message, so the user approves the words along with the fix.
 
 **Do not push until they approve.** The next step replaces what the client is currently looking at behind a link that is already in their inbox — a wrong fix arrives faster than a right one. Apply what comes back and show them again, staying in this loop until they say it is good.
 
