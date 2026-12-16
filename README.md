@@ -60,12 +60,12 @@ When the comments come back:
 1. Reads the unresolved comments, including where on the page they were pinned
 2. Applies the change requests, and updates the spec if the behaviour changed
 3. Serves the fixes locally and **stops so you can check them** — the client's link is already in their inbox, so a wrong fix would reach them at once
-4. Pushes a new version — **the share link does not change**
-5. Replies to each comment with what changed, then marks resolved only what was actually done
+4. Pushes a new version and marks resolved only what was actually done — **the share link does not change**
+5. Replies to each comment with what changed
 
-You see the replies before they are posted, together with the fixes. A question is answered only when the answer is already settled; the rest, and out-of-scope requests, are handed back to you instead of being silently closed.
+You see the replies and the change note before anything goes out, together with the fixes. A question is answered only when the answer is already settled; the rest, and out-of-scope requests, are handed back to you instead of being silently closed.
 
-The client is not notified, and the share page only shows comments on the current version, so they will not see the replies there. The skill ends with a short message you can send them yourself.
+Clients who asked to be notified and confirmed their address get an email saying how many of their comments are resolved, with the change note. Nobody else is notified, and the replies do not reach anyone outside your workspace: the share page only shows comments on the current version. The skill tells you which comments were left by people who get no email, and ends with a short message you can send them yourself.
 
 ## Requirements
 
